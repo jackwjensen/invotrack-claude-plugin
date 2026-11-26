@@ -11,6 +11,11 @@ brugte opgave først, så et rigtigt gæt kun kræver et ja. InvoTrack måler, h
 bruger, og Claude giver en kort beskrivelse af arbejdet. Med ét klik bliver det til
 tidsregistreringer og AI-forbrug på opgaven, klar til faktura.
 
+Indtil sessionen har en opgave — eller er markeret som ikke registreret — minder InvoTrack Claude
+om det ved hver besked, så spørgsmålet ikke bliver glemt. En planlagt opgave, hvor ingen kan svare,
+følger den faste besked i opgavens egen vejledning (fx `InvoTrack: registrér ikke`); uden en fast
+besked vælger Claude ingenting, og du placerer sessionen i InvoTrack bagefter.
+
 ## Kun metadata forlader din computer
 
 InvoTrack modtager tidspunkter, session, tokenantal, den korte beskrivelse af arbejdet, og mappens
