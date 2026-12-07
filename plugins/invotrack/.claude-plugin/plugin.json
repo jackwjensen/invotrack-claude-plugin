@@ -1,7 +1,7 @@
 {
   "name": "invotrack",
-  "version": "1.2.0",
-  "description": "Registrér tid og AI-forbrug fra Claude Code i InvoTrack. Sender tidspunkter, session, tokenantal og Claudes korte beskrivelser af arbejdet — aldrig det, du skriver, eller hvor dine filer ligger.",
+  "version": "1.3.0",
+  "description": "Registrér tid og AI-forbrug fra Claude Code i InvoTrack. Sender tidspunkter, session, tokenantal, Claudes korte beskrivelser af arbejdet og om en besked er din eller Claude Codes egen — aldrig det, du skriver, eller hvor dine filer ligger.",
   "author": {
     "name": "Allegro IT ApS",
     "email": "kontakt@allegroit.dk",

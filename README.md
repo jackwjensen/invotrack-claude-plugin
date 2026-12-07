@@ -8,7 +8,9 @@ Mål din arbejdstid og dit AI-forbrug i Claude Code — og fakturér det fra
 Når en session begynder, spørger Claude, hvilken opgave arbejdet hører til, og noterer mappens
 opgaver i mappens `CLAUDE.local.md` — kun på din computer. Næste gang tilbyder Claude den senest
 brugte opgave først, så et rigtigt gæt kun kræver et ja. InvoTrack måler, hvor længe du selv arbejder, og hvor meget AI Claude
-bruger, og Claude giver en kort beskrivelse af arbejdet. Med ét klik bliver det til
+bruger, og Claude giver en kort beskrivelse af arbejdet. Kun de beskeder, du selv skriver, tæller
+som din tid — ikke dem, Claude Code selv sender ind i en session, når en anden session melder
+tilbage, eller en baggrundsopgave bliver færdig. Med ét klik bliver det til
 tidsregistreringer og AI-forbrug på opgaven, klar til faktura.
 
 Indtil sessionen har en opgave — eller er markeret som ikke registreret — minder InvoTrack Claude
@@ -19,8 +21,10 @@ besked vælger Claude ingenting, og du placerer sessionen i InvoTrack bagefter.
 ## Kun metadata forlader din computer
 
 InvoTrack modtager tidspunkter, session, tokenantal, den korte beskrivelse af arbejdet, og mappens
-projekt med en kort beskrivelse af sessionen, som Claude skriver med sine egne ord. Aldrig det, du
-skriver til Claude, Claudes svar, dine filer eller hvor de ligger.
+projekt med en kort beskrivelse af sessionen, som Claude skriver med sine egne ord. For hver besked
+desuden navnet på den slags besked, når den begynder med et mærke som `<task-notification>` — så
+InvoTrack kan skelne dine beskeder fra Claude Codes egne. Aldrig det, du skriver til Claude, Claudes
+svar, dine filer eller hvor de ligger.
 
 ## Installation
 
