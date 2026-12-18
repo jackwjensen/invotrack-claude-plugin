@@ -32,12 +32,35 @@ Log ind på InvoTrack, gå til **Mine AI-enheder → Tilføj enhed**, og følg v
 skal først slås til af en administrator i din organisation.
 
 Udvidelsen opdaterer sig selv: vejledningen slår automatisk opdatering til for denne markedsplads
-(`"autoUpdate": true` under `extraKnownMarketplaces` i `~/.claude/settings.json`).
+(`"autoUpdate": true` under `extraKnownMarketplaces` i `~/.claude/settings.json`) og følger grenen
+`release` — ikke `main`.
+
+## Sikkerhed
+
+- Enhedsnøglen gemmes som en følsom indstilling i Claude Codes egen nøglebutik, ikke i
+  `settings.json`. Hooks giver den til `curl` via stdin, så den aldrig står på en kommandolinje.
+- Nøglen sendes kun til en `https://`-adresse; `http://` kun til denne computer (`localhost`,
+  `127.0.0.1`, `[::1]`) under udvikling.
+- Claude Code lægger et hooks svar ind i Claudes kontekst. Udvidelsen sender kun et svar videre,
+  der har form som InvoTracks eget (et hook-svar for netop den hændelse, eller `{}`); alt andet
+  kasseres.
+- Hooks ligger i `plugins/invotrack/hooks/invotrack.sh`. `.gitattributes` holder dem på LF, så de
+  også kører i Git Bash på Windows.
 
 ## Udgiv en ny version
 
-Claude Code henter kun en ny kopi, når versionen skifter. Hæv `version` i både
-`plugins/invotrack/.claude-plugin/plugin.json` og `.claude-plugin/marketplace.json` ved hver ændring.
+Alle installationer opdaterer automatisk fra grenen `release`, så en ændring dér kører på alle
+brugeres computere. Derfor:
+
+1. Arbejd på en gren, og flet til `main`.
+2. Hæv `version` i både `plugins/invotrack/.claude-plugin/plugin.json` og
+   `.claude-plugin/marketplace.json` — Claude Code henter kun en ny kopi, når versionen skifter.
+3. Sæt et tag `vX.Y.Z` på commit'en, og flyt `release` frem til den (`git push origin vX.Y.Z` og
+   `git push origin <commit>:release`).
+
+`main` og `release` skal være beskyttet på GitHub af et regelsæt (ingen force-push, ingen
+sletning), og kontoen med skriveadgang skal have totrinsbekræftelse. Installationer fra
+før 1.3.1 følger stadig `main`, indtil brugeren indsætter vejledningen igen.
 
 ## Krav
 
