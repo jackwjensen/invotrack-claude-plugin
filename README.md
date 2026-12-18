@@ -32,25 +32,32 @@ Log ind på InvoTrack, gå til **Mine AI-enheder → Tilføj enhed**, og følg v
 skal først slås til af en administrator i din organisation.
 
 Udvidelsen opdaterer sig selv: vejledningen slår automatisk opdatering til for denne markedsplads
-(`"autoUpdate": true` under `extraKnownMarketplaces` i `~/.claude/settings.json`) og følger grenen
-`release` — ikke `main`.
+(`"autoUpdate": true` under `extraKnownMarketplaces` i `~/.claude/settings.json`). Installationer
+følger i dag grenen `main`. Når grenen `release` findes, og InvoTracks vejledning lægger nye
+installationer på den (`#release`), følger de `release` i stedet.
 
 ## Sikkerhed
 
-- Enhedsnøglen gemmes som en følsom indstilling i Claude Codes egen nøglebutik, ikke i
-  `settings.json`. Hooks giver den til `curl` via stdin, så den aldrig står på en kommandolinje.
+- Udvidelsens enhedsnøgle er en følsom indstilling: Claude Code gemmer den i sin egen fil til
+  legitimationsoplysninger (på Windows `~/.claude/.credentials.json`, i klartekst), ikke i
+  `settings.json`. Telemetrien bruger en kopi af nøglen i `settings.json`. Hooks giver nøglen til
+  `curl` via stdin, så den aldrig står på en kommandolinje.
 - Nøglen sendes kun til en `https://`-adresse; `http://` kun til denne computer (`localhost`,
-  `127.0.0.1`, `[::1]`) under udvikling.
+  `127.0.0.1`, `[::1]`, evt. med port) under udvikling. En adresse med `@` afvises, fordi `curl`
+  ellers læser det foran som et brugernavn og sender til værten bagefter.
 - Claude Code lægger et hooks svar ind i Claudes kontekst. Udvidelsen sender kun et svar videre,
-  der har form som InvoTracks eget (et hook-svar for netop den hændelse, eller `{}`); alt andet
-  kasseres.
+  der er én linje og begynder og slutter som InvoTracks eget (et hook-svar for netop den hændelse,
+  eller `{}`); en fejlside eller en proxys tekst kasseres. Svaret bliver ikke tolket som JSON, så
+  det beskytter ikke mod InvoTrack-serveren selv.
+- Kan sessionen ikke registreres ved start (ingen forbindelse, afvist nøgle, uventet svar), fejler
+  hooket med en besked, så brugeren ser det.
 - Hooks ligger i `plugins/invotrack/hooks/invotrack.sh`. `.gitattributes` holder dem på LF, så de
   også kører i Git Bash på Windows.
 
 ## Udgiv en ny version
 
-Alle installationer opdaterer automatisk fra grenen `release`, så en ændring dér kører på alle
-brugeres computere. Derfor:
+Installationerne opdaterer automatisk fra den gren, de følger (se Installation), så en ændring dér
+kører på alle brugeres computere. Derfor:
 
 1. Arbejd på en gren, og flet til `main`.
 2. Hæv `version` i både `plugins/invotrack/.claude-plugin/plugin.json` og
@@ -59,8 +66,9 @@ brugeres computere. Derfor:
    `git push origin <commit>:release`).
 
 `main` og `release` skal være beskyttet på GitHub af et regelsæt (ingen force-push, ingen
-sletning), og kontoen med skriveadgang skal have totrinsbekræftelse. Installationer fra
-før 1.3.1 følger stadig `main`, indtil brugeren indsætter vejledningen igen.
+sletning), og kontoen med skriveadgang skal have totrinsbekræftelse. En installation uden
+`#release` følger `main`, indtil brugeren kører vejledningens kommandoer igen — så `main` skal
+også kun flyttes bevidst.
 
 ## Krav
 
